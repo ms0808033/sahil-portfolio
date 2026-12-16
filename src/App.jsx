@@ -1,11 +1,21 @@
 import React from 'react';
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
 import Home from './pages/Home';
 
 const App = () => {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50 font-sans selection:bg-purple-500/30 transition-colors duration-500">
+    <div className="bg-[#050907] text-[#edf5f0] min-h-screen relative">
+      {/* Subtle film grain */}
+      <div className="noise-layer" />
+
+      {/* Precision top bar + section scroll rail */}
+      <ScrollProgress />
+
+      {/* Navigation */}
       <Navbar />
+
+      {/* Page Content */}
       <Home />
     </div>
   );

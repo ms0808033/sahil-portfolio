@@ -1,102 +1,288 @@
-import React, { useRef } from 'react';
-import { Database } from 'lucide-react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import myPhoto from '../assets/my-photo.jpeg';
+import React, { useEffect, useRef } from 'react';
+import { createTimeline, createScope, stagger, svg } from 'animejs';
+import { ArrowDownRight, ArrowRight, Terminal, Database, FileSpreadsheet } from 'lucide-react';
 
 const Hero = () => {
-  const container = useRef();
-  const textRef = useRef();
-  const imageRef = useRef();
+  const rootRef = useRef(null);
 
-  useGSAP(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  useEffect(() => {
+    const scope = createScope({ root: rootRef }).add(() => {
+      const tl = createTimeline({
+        defaults: {
+          ease: 'outExpo',
+          duration: 750,
+        },
+      });
 
-    // Text Stagger Animation
-    tl.fromTo(
-      textRef.current.children,
-      { y: 50, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1, stagger: 0.15 }
-    );
-
-    // Image 3D Reveal
-    tl.fromTo(
-      imageRef.current,
-      { scale: 0.8, opacity: 0, rotationY: 45, x: 50 },
-      { scale: 1, opacity: 1, rotationY: 0, x: 0, duration: 1.5, ease: 'back.out(1.2)' },
-      "-=1" // Start slightly before text finishes
-    );
-
-    // Floating animation for the badge
-    gsap.to('.hero-badge', {
-      y: -15,
-      duration: 2,
-      yoyo: true,
-      repeat: -1,
-      ease: 'sine.inOut'
+      tl.add('.hero-eyebrow', {
+        opacity: [0, 1],
+        translateY: [14, 0],
+      })
+        .add(
+          '.hero-line',
+          {
+            opacity: [0, 1],
+            translateY: [28, 0],
+            delay: stagger(90),
+          },
+          '-=500'
+        )
+        .add(
+          '.hero-copy',
+          {
+            opacity: [0, 1],
+            translateY: [16, 0],
+          },
+          '-=480'
+        )
+        .add(
+          '.hero-cta',
+          {
+            opacity: [0, 1],
+            translateY: [14, 0],
+            delay: stagger(70),
+          },
+          '-=520'
+        )
+        .add(
+          '.hero-meta-cell',
+          {
+            opacity: [0, 1],
+            translateY: [12, 0],
+            delay: stagger(65),
+          },
+          '-=480'
+        )
+        .add(
+          '.hero-panel',
+          {
+            opacity: [0, 1],
+            translateY: [20, 0],
+          },
+          '-=620'
+        )
+        .add(
+          svg.createDrawable('.pipeline-wire'),
+          {
+            draw: ['0 0', '0 1'],
+            duration: 950,
+            delay: stagger(140),
+            ease: 'inOutQuad',
+          },
+          '-=400'
+        );
     });
-  }, { scope: container });
+
+    return () => scope.revert();
+  }, []);
 
   return (
-    <section ref={container} className="relative min-h-screen flex items-center pt-32 pb-20 px-4 z-10">
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center relative z-10">
-        
-        {/* Left Column: Text Content */}
-        <div ref={textRef} className="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 backdrop-blur-md mb-6 shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
-            <span className="text-xs md:text-sm font-medium tracking-wide text-slate-700 dark:text-slate-300 uppercase">
-              Tech & Data Professional
-            </span>
-          </div>
+    <section
+      id="top"
+      ref={rootRef}
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 px-5 sm:px-8 overflow-hidden"
+    >
+      {/* Subtle architectural grid masked cleanly at edges */}
+      <div
+        className="absolute inset-0 engineering-grid pointer-events-none opacity-65"
+        style={{
+          maskImage: 'radial-gradient(ellipse 80% 65% at 50% 35%, #000 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 80% 65% at 50% 35%, #000 35%, transparent 100%)',
+        }}
+      />
 
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight mb-5 text-slate-900 dark:text-white leading-[1.1]">
-            Transforming Data into <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-              Seamless Interfaces
-            </span>
-          </h1>
-          
-          <p className="max-w-xl text-base md:text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed font-light">
-            Hi, I'm <span className="font-semibold text-slate-900 dark:text-white">Mohd. Sahil</span>. As a dual-threat <span className="font-medium text-slate-800 dark:text-slate-200">Frontend Developer & MIS Executive</span>, I bridge the gap between complex backend data and user-friendly design.
-          </p>
+      {/* Deep forest ambient radial light — restrained, never neon */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-[#10b981]/[0.06] blur-[140px] rounded-full pointer-events-none" />
 
-          <div className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto">
-            <a href="#projects" className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(6,182,212,0.6)] transition-all duration-300 text-center">
-              View My Work
-            </a>
-            <a href="#contact" className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-md text-slate-900 dark:text-white font-semibold hover:bg-slate-50 dark:hover:bg-white/10 transition-all duration-300 text-center shadow-sm">
-              Let's Talk
-            </a>
-          </div>
-        </div>
-
-        {/* Right Column: 3D Image Section */}
-        <div ref={imageRef} className="relative flex justify-center lg:justify-end items-center mt-10 lg:mt-0 perspective-1000">
-          <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/30 to-purple-500/30 blur-[80px] rounded-full"></div>
-          
-          <div className="relative w-72 h-72 sm:w-[420px] sm:h-[420px]">
-            {/* Spinning decorative border */}
-            <div className="absolute inset-[-20px] rounded-full border border-dashed border-cyan-500/30 dark:border-cyan-400/30 animate-[spin_30s_linear_infinite]"></div>
-            
-            <div className="absolute inset-0 rounded-[2.5rem] rotate-3 bg-gradient-to-br from-white/40 to-white/5 dark:from-white/10 dark:to-white/5 backdrop-blur-2xl border border-white/50 dark:border-white/10 shadow-2xl overflow-hidden z-10 group transition-transform duration-700 hover:rotate-0 hover:scale-[1.02]">
-              <img 
-                src={myPhoto} 
-                alt="Mohd. Sahil" 
-                className="w-full h-full object-cover opacity-90 dark:opacity-80 transition-all duration-700 group-hover:scale-110 group-hover:opacity-100"
-              />
-              {/* Glass overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent z-20"></div>
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Editorial Introduction */}
+          <div className="lg:col-span-7">
+            {/* Eyebrow */}
+            <div className="hero-eyebrow opacity-0 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md border border-[#a7f3d0]/12 bg-[#0a110d] mb-7">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
+              <span className="text-[11px] font-mono-tech uppercase tracking-[0.16em] text-[#8ca396]">
+                Full Stack Developer &amp; MIS Executive · India
+              </span>
             </div>
 
-            {/* Floating Badge */}
-            <div className="hero-badge absolute -bottom-8 -left-8 px-6 py-4 bg-white/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl flex items-center gap-4 z-30">
-              <div className="p-3 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-xl text-white shadow-lg">
-                <Database size={24} />
+            {/* Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-[#edf5f0] mb-6">
+              <span className="block overflow-hidden">
+                <span className="hero-line opacity-0 block">Engineering interfaces</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="hero-line opacity-0 block">&amp; business systems for</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="hero-line opacity-0 block">
+                  <span className="font-serif-accent italic font-normal text-[#34d399] tracking-normal text-[1.08em]">
+                    operational clarity.
+                  </span>
+                </span>
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="hero-copy opacity-0 max-w-xl text-[15px] sm:text-base text-[#8ca396] leading-relaxed mb-8">
+              I&apos;m <span className="text-[#edf5f0] font-medium">Mohd. Sahil</span> — Full Stack
+              Developer &amp; MIS Executive. I build PERN-stack web suites and{' '}
+              <span className="text-[#34d399]">React Native</span> mobile apps, including{' '}
+              <span className="text-[#a7f3d0]">Bizzomation</span> (IMS, CRM, HR Payroll, Attendance,
+              In-House Chat, Employee Scoring &amp; GST vs Tally Finance).
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-12">
+              <a
+                href="#bizzomation"
+                className="hero-cta opacity-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-sm transition-colors duration-200"
+              >
+                <span>Inspect Bizzomation</span>
+                <ArrowDownRight size={16} />
+              </a>
+              <a
+                href="#projects"
+                className="hero-cta opacity-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#a7f3d0]/14 bg-[#0a110d] hover:bg-[#101a14] hover:border-[#34d399]/35 text-[#edf5f0] font-medium text-sm transition-colors duration-200"
+              >
+                <span>Selected Work</span>
+                <ArrowRight size={15} className="text-[#8ca396]" />
+              </a>
+            </div>
+
+            {/* Compact Spec Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#a7f3d0]/10 rounded-xl bg-[#0a110d]/85 divide-y sm:divide-y-0 sm:divide-x divide-[#a7f3d0]/10">
+              <div className="hero-meta-cell opacity-0 p-4">
+                <span className="block text-[10px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-1">
+                  Core Stack
+                </span>
+                <span className="text-[13px] font-medium text-[#edf5f0]">
+                  React · React Native · PERN
+                </span>
               </div>
-              <div>
-                <p className="text-base font-bold text-slate-900 dark:text-white leading-none mb-1">Dual Expertise</p>
-                <p className="text-sm text-cyan-600 dark:text-cyan-400 font-medium">Frontend & MIS</p>
+              <div className="hero-meta-cell opacity-0 p-4">
+                <span className="block text-[10px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-1">
+                  Finance &amp; MIS
+                </span>
+                <span className="text-[13px] font-medium text-[#edf5f0]">
+                  GST · Tally · Apps Script
+                </span>
+              </div>
+              <div className="hero-meta-cell opacity-0 p-4">
+                <span className="block text-[10px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-1">
+                  Active Tenure
+                </span>
+                <span className="text-[13px] font-medium text-[#34d399]">
+                  June 2025 – Present
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Engineering Architecture & Reconciliation Preview Card */}
+          <div className="lg:col-span-5">
+            <div className="hero-panel opacity-0 rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] shadow-[0_24px_80px_rgba(0,0,0,0.55)] overflow-hidden">
+              {/* Window Top Bar */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#a7f3d0]/10 bg-[#080e0b]">
+                <div className="flex items-center gap-2">
+                  <Terminal size={13} className="text-[#34d399]" />
+                  <span className="text-[11px] font-mono-tech text-[#8ca396]">
+                    bizzomation / finance-pipeline
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-[#064e3b]/60 border border-[#34d399]/25 text-[10px] font-mono-tech text-[#34d399]">
+                  PERN + MIS
+                </span>
+              </div>
+
+              {/* SVG Pipeline Diagram Animated via Anime.js */}
+              <div className="p-5 sm:p-6">
+                <div className="relative rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-4 mb-4">
+                  <div className="flex items-center justify-between text-[10px] font-mono-tech text-[#52675c] mb-3">
+                    <span>INGESTION &amp; MATCHING FLOW</span>
+                    <span className="text-[#34d399]">3-WAY SYNC</span>
+                  </div>
+
+                  {/* Nodes + SVG Connectors */}
+                  <div className="relative">
+                    <div className="grid grid-cols-2 gap-3 mb-7">
+                      <div className="rounded-md border border-[#a7f3d0]/12 bg-[#0b1410] p-2.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#a7f3d0] mb-0.5">
+                          <FileSpreadsheet size={12} className="text-[#34d399]" />
+                          <span>GST Data</span>
+                        </div>
+                        <p className="text-[11px] text-[#52675c]">GSTR-1 / 2B / 3B JSON</p>
+                      </div>
+                      <div className="rounded-md border border-[#a7f3d0]/12 bg-[#0b1410] p-2.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#a7f3d0] mb-0.5">
+                          <Database size={12} className="text-[#34d399]" />
+                          <span>Tally Data</span>
+                        </div>
+                        <p className="text-[11px] text-[#52675c]">Ledgers &amp; Vouchers</p>
+                      </div>
+                    </div>
+
+                    {/* SVG Drawable Connector Wires */}
+                    <svg
+                      viewBox="0 0 320 44"
+                      className="w-full h-11 -mt-6 mb-1 overflow-visible"
+                      aria-hidden="true"
+                    >
+                      <path
+                        className="pipeline-wire"
+                        d="M 76 4 L 76 20 Q 76 26 84 26 L 152 26 Q 160 26 160 34 L 160 40"
+                        fill="none"
+                        stroke="#34d399"
+                        strokeWidth="1.5"
+                        strokeOpacity="0.7"
+                      />
+                      <path
+                        className="pipeline-wire"
+                        d="M 244 4 L 244 20 Q 244 26 236 26 L 168 26 Q 160 26 160 34 L 160 40"
+                        fill="none"
+                        stroke="#10b981"
+                        strokeWidth="1.5"
+                        strokeOpacity="0.7"
+                      />
+                    </svg>
+
+                    <div className="rounded-md border border-[#34d399]/30 bg-[#0b1912] p-3">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs font-mono-tech font-semibold text-[#edf5f0]">
+                          GST vs Tally Reconciliation
+                        </span>
+                        <span className="text-[10px] font-mono-tech text-[#34d399]">
+                          POSTGRESQL
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-[#8ca396]">
+                        Matches GSTIN, invoice ID, taxable base &amp; flags ITC variance automatically.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Monospace Log / Schema Snippet */}
+                <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-3.5 font-mono-tech text-[11px] leading-relaxed">
+                  <div className="text-[#52675c] mb-1.5">// finance_reconciliation.summary</div>
+                  <div className="flex justify-between text-[#8ca396]">
+                    <span>gst_records_parsed</span>
+                    <span className="text-[#edf5f0] tabular-nums">1,428</span>
+                  </div>
+                  <div className="flex justify-between text-[#8ca396]">
+                    <span>tally_vouchers_synced</span>
+                    <span className="text-[#edf5f0] tabular-nums">1,419</span>
+                  </div>
+                  <div className="flex justify-between text-[#8ca396]">
+                    <span>exact_itc_matches</span>
+                    <span className="text-[#34d399] tabular-nums">1,394 (97.6%)</span>
+                  </div>
+                  <div className="flex justify-between text-[#8ca396]">
+                    <span>variance_flagged</span>
+                    <span className="text-[#e5a93b] tabular-nums">34 exceptions</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

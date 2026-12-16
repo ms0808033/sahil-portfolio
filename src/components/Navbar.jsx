@@ -1,192 +1,190 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Mail, MessageCircle, ChevronDown } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Mail, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { animate } from 'animejs';
+
+const NAV_LINKS = [
+  { name: 'Bizzomation', href: '#bizzomation', id: 'bizzomation' },
+  { name: 'Work', href: '#projects', id: 'projects' },
+  { name: 'Architecture', href: '#stack', id: 'stack' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const mobileMenuRef = useRef(null);
 
-  // Handle dark mode toggle
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 32);
+
+      let found = '';
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(NAV_LINKS[i].id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          found = NAV_LINKS[i].id;
+          break;
+        }
+      }
+      setActiveSection(found);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen && mobileMenuRef.current) {
+      animate(mobileMenuRef.current.querySelectorAll('.mobile-nav-item'), {
+        opacity: [0, 1],
+        translateX: [-12, 0],
+        duration: 320,
+        delay: (el, i) => i * 45,
+        ease: 'outExpo',
+      });
     }
-  }, [isDark]);
+  }, [isOpen]);
 
-  const toggleTheme = () => setIsDark(!isDark);
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Metrics', href: '#metrics' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  // The pre-filled WhatsApp message URL
-  const whatsappMessage = "Hi Mohd. Sahil! I came across your portfolio. I'm looking for a Frontend Developer & MIS Executive and would like to discuss a potential opportunity with you.";
+  const whatsappMessage =
+    "Hi Mohd. Sahil, I reviewed your portfolio and would like to discuss a Full Stack / MIS engineering role or project.";
   const hireMeLink = `https://wa.me/917007986578?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <nav className="fixed w-full top-0 z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          {/* Logo */}
-          <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl shadow-[0_0_15px_rgba(34,211,238,0.5)]">
-              S
-            </span>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400">
-              Mohd.Sahil
-            </span>
-          </div>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#050907]/88 backdrop-blur-xl border-b border-[#a7f3d0]/10'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between h-[72px]">
+          {/* Brand Monogram */}
+          <a href="#top" className="flex items-center gap-3 group">
+            <div className="w-9 h-9 rounded-lg border border-[#34d399]/30 bg-[#0b1510] flex items-center justify-center font-mono-tech text-xs font-semibold text-[#34d399] group-hover:border-[#34d399]/60 group-hover:bg-[#102018] transition-colors">
+              MS
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[15px] font-semibold text-[#edf5f0] tracking-tight leading-none">
+                Mohd. Sahil
+              </span>
+              <span className="text-[11px] font-mono-tech text-[#52675c] mt-1 leading-none">
+                Full Stack &amp; MIS Systems
+              </span>
+            </div>
+          </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => {
-              if (link.name === 'Contact') {
-                return (
-                  <div key={link.name} className="relative group py-6">
-                    <button className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 font-medium transition-colors outline-none cursor-pointer">
-                      {link.name}
-                      <ChevronDown size={16} className="group-hover:rotate-180 transition-transform duration-300" />
-                    </button>
-                    
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-50">
-                      <div className="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-xl flex flex-col gap-1">
-                        <a 
-                          href="mailto:ms0808033@gmail.com" 
-                          className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-                        >
-                          <Mail size={18} />
-                          <span className="text-sm font-semibold">Email</span>
-                        </a>
-                        <a 
-                          href="https://wa.me/917007986578" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
-                        >
-                          <MessageCircle size={18} />
-                          <span className="text-sm font-semibold">WhatsApp</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
               return (
-                <a 
-                  key={link.name} 
-                  href={link.href} 
-                  className="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 font-medium transition-colors py-6"
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`relative px-3.5 py-2 rounded-md text-[13px] font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'text-[#edf5f0] bg-[#101a14]'
+                      : 'text-[#8ca396] hover:text-[#edf5f0] hover:bg-[#0f1a14]/60'
+                  }`}
                 >
                   {link.name}
+                  {isActive && (
+                    <span className="absolute bottom-1 left-3.5 right-3.5 h-[1.5px] bg-[#34d399] rounded-full" />
+                  )}
                 </a>
               );
             })}
-            
-            <button 
-              onClick={toggleTheme} 
-              className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:scale-110 transition-all duration-300"
-              aria-label="Toggle Theme"
+          </nav>
+
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-2.5">
+            <a
+              href="mailto:ms0808033@gmail.com"
+              className="p-2 rounded-lg border border-[#a7f3d0]/10 bg-[#0a110d] text-[#8ca396] hover:text-[#34d399] hover:border-[#34d399]/35 transition-colors"
+              aria-label="Email Mohd. Sahil"
+              title="ms0808033@gmail.com"
             >
-              {isDark ? (
-                <Sun size={20} className="text-cyan-400" />
-              ) : (
-                <Moon size={20} className="text-slate-700" />
-              )}
-            </button>
-            
-            {/* Updated Desktop Hire Me Button */}
-            <a 
-              href={hireMeLink} 
-              target="_blank" 
+              <Mail size={16} />
+            </a>
+            <a
+              href="https://wa.me/917007986578"
+              target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:scale-105 transition-transform duration-300 shadow-lg"
+              className="p-2 rounded-lg border border-[#a7f3d0]/10 bg-[#0a110d] text-[#8ca396] hover:text-[#34d399] hover:border-[#34d399]/35 transition-colors"
+              aria-label="WhatsApp"
+              title="+91 7007986578"
             >
-              Hire Me
+              <MessageCircle size={16} />
+            </a>
+            <a
+              href={hireMeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-[13px] transition-colors duration-200"
+            >
+              <span>Hire Me</span>
+              <ArrowUpRight size={15} />
             </a>
           </div>
 
-          {/* Mobile Menu Button & Theme Toggle */}
-          <div className="md:hidden flex items-center gap-4">
-            <button 
-              onClick={toggleTheme} 
-              className="p-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10"
-            >
-              {isDark ? <Sun size={18} className="text-cyan-400" /> : <Moon size={18} className="text-slate-700" />}
-            </button>
-            
-            <button onClick={toggleMenu} className="text-slate-900 dark:text-white p-2">
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg border border-[#a7f3d0]/10 bg-[#0a110d] text-[#edf5f0]"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Menu */}
-      <div className={`md:hidden absolute w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 transition-all duration-300 overflow-hidden ${isOpen ? 'max-h-[600px] py-4' : 'max-h-0 py-0 border-transparent'}`}>
-        <div className="px-4 space-y-2">
-          {navLinks.map((link) => {
-            if (link.name === 'Contact') {
-              return (
-                <div key={link.name} className="block mt-4 mb-2">
-                  <div className="px-4 py-2 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                    Direct Contact
-                  </div>
-                  <div className="space-y-2">
-                    <a 
-                      href="mailto:ms0808033@gmail.com" 
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-cyan-500 font-medium transition-colors"
-                    >
-                      <Mail size={20} className="text-cyan-500" />
-                      Email Me
-                    </a>
-                    <a 
-                      href="https://wa.me/917007986578" 
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-emerald-500 font-medium transition-colors"
-                    >
-                      <MessageCircle size={20} className="text-emerald-500" />
-                      WhatsApp
-                    </a>
-                  </div>
-                </div>
-              );
-            }
-
-            return (
+      {/* Mobile Navigation Drawer */}
+      {isOpen && (
+        <div
+          ref={mobileMenuRef}
+          className="md:hidden border-b border-[#a7f3d0]/10 bg-[#070d0a]/98 backdrop-blur-xl"
+        >
+          <div className="px-5 py-6 space-y-1.5">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-cyan-500 font-medium transition-colors"
+                className="mobile-nav-item block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#8ca396] hover:text-[#edf5f0] hover:bg-[#101a14] transition-colors"
               >
                 {link.name}
               </a>
-            );
-          })}
-          
-          {/* Updated Mobile Hire Me Button */}
-          <a 
-            href={hireMeLink} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            onClick={() => setIsOpen(false)}
-            className="block px-4 py-3 mt-6 text-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold"
-          >
-            Hire Me
-          </a>
+            ))}
+
+            <div className="pt-4 mt-4 border-t border-[#a7f3d0]/10 space-y-2.5">
+              <a
+                href="mailto:ms0808033@gmail.com"
+                onClick={() => setIsOpen(false)}
+                className="mobile-nav-item flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm text-[#8ca396] hover:text-[#34d399] hover:bg-[#101a14]"
+              >
+                <Mail size={16} />
+                <span className="font-mono-tech text-xs">ms0808033@gmail.com</span>
+              </a>
+              <a
+                href={hireMeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mobile-nav-item flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#10b981] text-[#050907] font-semibold text-sm"
+              >
+                <span>Start a Conversation</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

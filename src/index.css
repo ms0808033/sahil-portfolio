@@ -1,32 +1,191 @@
 @import "tailwindcss";
-@variant dark (&:where(.dark, .dark *));
-/* Add this line */
 
-@layer base {
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
+/* ============================================
+   FOREST OBSIDIAN — Senior Engineering System
+   ============================================ */
+
+:root {
+  --bg-void: #050907;
+  --bg-surface: #0a110d;
+  --bg-elevated: #0f1a14;
+  --bg-hover: #14221a;
+
+  --border-hairline: rgba(167, 243, 208, 0.08);
+  --border-subtle: rgba(167, 243, 208, 0.14);
+  --border-emerald: rgba(52, 211, 153, 0.35);
+
+  --emerald: #34d399;
+  --jade: #10b981;
+  --forest: #059669;
+  --deep-pine: #064e3b;
+  --mint: #a7f3d0;
+  --amber: #e5a93b;
+
+  --text-primary: #edf5f0;
+  --text-secondary: #8ca396;
+  --text-muted: #52675c;
+
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Enable smooth scrolling */
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #1c3327 #050907;
 }
 
-/* Scrollbar styling */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-void);
+  color: var(--text-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.28);
+  color: #edf5f0;
+}
+
+/* ============================================
+   PROFESSIONAL CUSTOM SCROLLBAR
+   ============================================ */
+
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #050907;
+  border-left: 1px solid rgba(167, 243, 208, 0.05);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--color-slate-300, #cbd5e1);
-  border-radius: 20px;
+  background: linear-gradient(180deg, #172b21 0%, #102018 100%);
+  border: 1.5px solid #050907;
+  border-radius: 999px;
+  transition: background 0.2s ease;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background-color: var(--color-slate-600, #475569);
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #34d399;
+}
+
+/* ============================================
+   SUBTLE ARCHITECTURAL TEXTURES
+   ============================================ */
+
+.engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 243, 208, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 243, 208, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.dot-matrix {
+  background-image: radial-gradient(rgba(167, 243, 208, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   SURFACE UTILITIES
+   ============================================ */
+
+.panel-surface {
+  background: linear-gradient(180deg, rgba(15, 26, 20, 0.72) 0%, rgba(10, 17, 13, 0.92) 100%);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.panel-surface:hover {
+  border-color: var(--border-subtle);
+}
+
+.section-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 243, 208, 0.1) 15%,
+    rgba(52, 211, 153, 0.16) 50%,
+    rgba(167, 243, 208, 0.1) 85%,
+    transparent 100%
+  );
+}
+
+.emerald-highlight {
+  background: linear-gradient(120deg, #a7f3d0 0%, #34d399 55%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Table horizontal scroll container polish */
+.ledger-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ledger-scroll::-webkit-scrollbar-track {
+  background: #070d0a;
+}
+
+.ledger-scroll::-webkit-scrollbar-thumb {
+  background: #1c3327;
+  border-radius: 999px;
+}
+
+.ledger-scroll::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

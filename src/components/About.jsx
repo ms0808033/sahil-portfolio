@@ -1,86 +1,159 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { animate, stagger } from 'animejs';
+import myPhoto from '../assets/my-photo.jpeg';
+
+const TIMELINE = [
+  {
+    role: 'Full Stack & Mobile Developer',
+    scope: 'Bizzomation Web Suite, React Native App & Corporate Dashboards',
+    period: 'June 2025 – Present',
+  },
+  {
+    role: 'MIS Executive',
+    scope: 'IMS, CRM, HR Payroll, GST/Tally Reconciliation & Checklist Pipelines',
+    period: 'June 2025 – Present',
+  },
+];
+
+const DISCIPLINES = [
+  'PERN Stack Architecture',
+  'React Native Mobile Apps',
+  'GST & Tally Reconciliation',
+  'IMS, CRM & HR Payroll',
+  'In-House Chat & Scoring',
+  'Google Apps Script',
+  'PostgreSQL Data Modeling',
+  'Advanced Excel & Sheets',
+];
 
 const About = () => {
-  const skills = [
-    'React.js', 'Node.js', 'Express.js', 'PostgreSQL', 
-    'Data Management', 'Google Apps Script', 'Advanced Excel/Sheets', 'Tailwind CSS'
-  ];
+  const sectionRef = useRef(null);
+  const hasRevealed = useRef(false);
 
-  // Updated timeline to reflect concurrent roles from June 2025 to Present
-  const timeline = [
-    {
-      role: 'Frontend Developer',
-      company: 'Corporate Dashboards & Web Applications',
-      period: 'June 2025 - Present',
-      color: 'bg-cyan-500 dark:bg-cyan-400',
-      shadow: 'shadow-[0_0_10px_rgba(34,211,238,0.5)]'
-    },
-    {
-      role: 'MIS Executive',
-      company: 'Business Automation Systems',
-      period: 'June 2025 - Present',
-      color: 'bg-emerald-500 dark:bg-emerald-400',
-      shadow: 'shadow-[0_0_10px_rgba(16,185,129,0.5)]'
-    }
-  ];
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasRevealed.current) {
+          hasRevealed.current = true;
+          animate(el.querySelectorAll('.about-reveal'), {
+            opacity: [0, 1],
+            translateY: [20, 0],
+            duration: 650,
+            delay: stagger(90),
+            ease: 'outExpo',
+          });
+        }
+      },
+      { threshold: 0.14 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="about" className="py-24 px-4 max-w-7xl mx-auto relative z-10">
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        
-        <div className="flex flex-col justify-center sticky top-32">
-          <div className="inline-flex items-center gap-4 mb-8">
-            <span className="w-12 h-[2px] bg-gradient-to-r from-cyan-500 to-emerald-500 dark:from-cyan-400 dark:to-emerald-400"></span>
-            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-wide">About Me</h2>
-          </div>
-          
-          <div className="space-y-6 text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
-            <p>
-              Hello! I'm <span className="text-blue-600 dark:text-cyan-300 font-medium">Mohd. Sahil</span>, a hybrid Frontend Developer and MIS Executive. I specialize in bridging the gap between raw business data and beautiful, high-performance web applications.
-            </p>
-            <p>
-              My expertise lies in the PERN stack (PostgreSQL, Express, React, Node.js) and deeply integrating automated workflows via Google Apps Script. From architecting complex Business Automation Systems (BAS) to creating dynamic recruitment and leave management dashboards, I ensure that data is not just managed, but visualized brilliantly.
-            </p>
-          </div>
+    <section id="about" ref={sectionRef} className="py-24 md:py-28 px-5 sm:px-8 relative z-10">
+      <div className="section-rule mb-24" />
+
+      <div className="max-w-6xl mx-auto">
+        <div className="about-reveal opacity-0 flex items-center gap-3 mb-12">
+          <span className="text-xs font-mono-tech tracking-[0.2em] text-[#34d399] uppercase">
+            04 / Background
+          </span>
+          <span className="h-[1px] w-10 bg-[#34d399]/40" />
         </div>
 
-        <div className="flex flex-col gap-8">
-          {/* Skills Card */}
-          <div className="p-8 md:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 backdrop-blur-xl hover:shadow-xl transition-all duration-500 dark:shadow-2xl dark:shadow-black/50">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></span>
-              Skills & Expertise
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {skills.map((skill, idx) => (
-                <span 
-                  key={idx} 
-                  className="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900/50 border border-slate-200 dark:border-white/5 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-300 hover:border-blue-300 dark:hover:border-cyan-500/30 hover:-translate-y-1 transition-all duration-300 cursor-default"
-                >
-                  {skill}
-                </span>
-              ))}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Portrait Column */}
+          <div className="about-reveal opacity-0 lg:col-span-4">
+            <div className="rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] p-3">
+              <div className="relative rounded-lg overflow-hidden bg-[#060b08]">
+                <img
+                  src={myPhoto}
+                  alt="Mohd. Sahil"
+                  className="w-full aspect-[4/5] object-cover grayscale-[20%] contrast-[1.04] hover:grayscale-0 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050907]/90 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <p className="text-base font-bold text-[#edf5f0]">Mohd. Sahil</p>
+                    <p className="text-xs font-mono-tech text-[#34d399]">
+                      Full Stack Dev &amp; MIS Executive
+                    </p>
+                  </div>
+                  <span className="px-2 py-0.5 rounded border border-[#a7f3d0]/15 bg-[#050907]/80 text-[10px] font-mono-tech text-[#8ca396]">
+                    INDIA
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Timeline Card */}
-          <div className="p-8 md:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 backdrop-blur-xl hover:shadow-xl transition-all duration-500 dark:shadow-2xl dark:shadow-black/50">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-8 flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)]"></span>
-              Experience & Focus
-            </h3>
-            <div className="space-y-8 ml-2">
-              {timeline.map((item, idx) => (
-                <div key={idx} className="relative pl-8 border-l-2 border-slate-200 dark:border-slate-700/50 last:border-transparent last:pb-0 pb-2">
-                  <span className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ${item.color} ${item.shadow} border-2 border-white dark:border-slate-900`}></span>
-                  <h4 className="text-slate-900 dark:text-white font-bold text-xl">{item.role}</h4>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-2">
-                    <span className="text-slate-600 dark:text-slate-400 font-medium">{item.company}</span>
-                    <span className="hidden sm:block text-slate-300 dark:text-slate-600">•</span>
-                    <span className="text-slate-500 text-sm font-mono">{item.period}</span>
-                  </div>
+          {/* Narrative & Timeline Column */}
+          <div className="lg:col-span-8 space-y-6">
+            <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6 sm:p-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#edf5f0] mb-4">
+                Where backend accounting truth meets{' '}
+                <span className="font-serif-accent italic font-normal text-[#34d399]">
+                  clean interface craft.
+                </span>
+              </h2>
+              <p className="text-[15px] text-[#8ca396] leading-relaxed mb-4">
+                Working simultaneously as a <span className="text-[#edf5f0]">Full Stack Developer</span> and{' '}
+                <span className="text-[#edf5f0]">MIS Executive</span> gave me a perspective most UI
+                engineers never get: I see exactly where spreadsheets break, why Tally books drift
+                from GST portal returns, and how decision-makers actually read operational metrics.
+              </p>
+              <p className="text-sm text-[#8ca396] leading-relaxed">
+                Across React, <span className="text-[#edf5f0]">React Native</span>, Node.js,
+                PostgreSQL, and Google Apps Script, I design software like{' '}
+                <span className="text-[#a7f3d0]">Bizzomation</span>—bringing together IMS, CRM, HR
+                Payroll, Attendance, Recruitment, Training, Calendar, In-House Chat, Employee Scoring,
+                and GST vs Tally reconciliation into one dependable ecosystem.
+              </p>
+            </div>
+
+            {/* Experience & Disciplines */}
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6">
+                <span className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-5">
+                  Experience &amp; Roles
+                </span>
+                <div className="space-y-5">
+                  {TIMELINE.map((item) => (
+                    <div
+                      key={item.role}
+                      className="relative pl-4 border-l border-[#34d399]/30"
+                    >
+                      <span className="absolute -left-[4px] top-1.5 w-2 h-2 rounded-full bg-[#34d399]" />
+                      <h3 className="text-sm font-semibold text-[#edf5f0]">{item.role}</h3>
+                      <p className="text-xs text-[#8ca396] mt-0.5">{item.scope}</p>
+                      <span className="inline-block text-[11px] font-mono-tech text-[#52675c] mt-1">
+                        {item.period}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6">
+                <span className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-5">
+                  Core Capabilities
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {DISCIPLINES.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1.5 rounded-md border border-[#a7f3d0]/10 bg-[#060b08] text-xs text-[#8ca396] hover:text-[#edf5f0] hover:border-[#34d399]/30 transition-colors"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

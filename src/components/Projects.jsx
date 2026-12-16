@@ -1,100 +1,218 @@
-import React, { useRef } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { animate, stagger } from 'animejs';
+import { ChevronDown, ArrowUpRight, Layers, Cpu, CheckSquare, BarChart3 } from 'lucide-react';
+
+const PROJECTS = [
+  {
+    id: 'bizzomation',
+    index: '01',
+    title: 'Bizzomation (Web + Mobile App)',
+    subtitle: 'Full-Stack Business Automation Suite & React Native Companion App',
+    stack: ['React', 'React Native', 'Node.js', 'Express', 'PostgreSQL'],
+    icon: Layers,
+    summary:
+      'End-to-end enterprise operations, people, communication, and finance platform with a React Native mobile app. Includes IMS, CRM, HR & Payroll, Attendance, Recruitment, Training, Calendar, In-House Chat, Employee Scoring, Task Modules, and the GST vs Tally Finance Module.',
+    problem:
+      'Teams relied on disconnected spreadsheets for inventory, CRM, HR payroll, attendance, and GSTR-2B vs Tally reconciliation—with no unified mobile workspace or live employee performance visibility.',
+    architecture:
+      'Unified PostgreSQL schema powering Express REST APIs, a React web console, and a React Native mobile app for daily attendance, in-house chat, calendar sync, task modules, KPI scoring, and SQL-backed GST vs Tally auditing.',
+    jumpTo: '#bizzomation',
+  },
+  {
+    id: 'training-module',
+    index: '02',
+    title: 'Enterprise Training Module',
+    subtitle: 'Structured Onboarding, Progress Telemetry & Assessment System',
+    stack: ['React', 'Node.js', 'Express', 'PostgreSQL'],
+    icon: Cpu,
+    summary:
+      'Role-based web application built on the PERN stack to standardize employee onboarding, track curriculum completion, and verify operational readiness across teams.',
+    problem:
+      'Training materials lived across scattered folders with zero visibility into team completion rates or role-specific compliance.',
+    architecture:
+      'Modular course & assessment schema in PostgreSQL, server-validated progress checkpoints in Node/Express, and a clean trainee + supervisor tracking UI.',
+  },
+  {
+    id: 'management-dashboards',
+    index: '03',
+    title: 'Management & MD Dashboards',
+    subtitle: 'Real-Time Attendance Marking & Executive Task Accountability',
+    stack: ['React', 'Tailwind CSS', 'PostgreSQL', 'REST APIs'],
+    icon: BarChart3,
+    summary:
+      'Dedicated operational consoles for staff attendance marking, daily task execution, and high-level MD visibility into departmental throughput.',
+    problem:
+      'Leadership lacked a single real-time view of daily attendance exceptions, overdue tasks, and team workload distribution.',
+    architecture:
+      'Aggregated SQL summary views feeding responsive React KPI tables, exception filters, and low-latency state updates tailored for daily executive check-ins.',
+  },
+  {
+    id: 'internal-mis',
+    index: '04',
+    title: 'Internal MIS & Flow Systems',
+    subtitle: 'Checklist MIS & Automated Workflow Escalation Pipelines',
+    stack: ['Google Apps Script', 'React', 'Data Management', 'Sheets API'],
+    icon: CheckSquare,
+    summary:
+      'Standardized Checklist MIS and Flow Management System automating recurring operational checklists, SLA tracking, and scheduled management summaries.',
+    problem:
+      'High-frequency operational checklists relied on manual follow-ups and error-prone copy-paste reporting.',
+    architecture:
+      'Event-driven Google Apps Script triggers paired with structured master registers and React reporting views for zero-touch MIS digests.',
+  },
+];
 
 const Projects = () => {
-  const sectionRef = useRef();
-  const cardsRef = useRef([]);
+  const sectionRef = useRef(null);
+  const hasRevealed = useRef(false);
+  const [expandedId, setExpandedId] = useState('bizzomation');
 
-  useGSAP(() => {
-    // Reveal header
-    gsap.fromTo('.project-header', 
-      { y: 50, opacity: 0 },
-      { 
-        y: 0, opacity: 1, duration: 1, 
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } 
-      }
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasRevealed.current) {
+          hasRevealed.current = true;
+          animate(el.querySelectorAll('.proj-card'), {
+            opacity: [0, 1],
+            translateY: [22, 0],
+            duration: 650,
+            delay: stagger(90),
+            ease: 'outExpo',
+          });
+        }
+      },
+      { threshold: 0.12 }
     );
 
-    // Stagger cards
-    gsap.fromTo(cardsRef.current,
-      { y: 100, opacity: 0, scale: 0.95 },
-      {
-        y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.2, ease: 'power3.out',
-        scrollTrigger: { trigger: '.projects-grid', start: 'top 85%' }
-      }
-    );
-  }, { scope: sectionRef });
-
-  const projects = [
-    {
-      title: 'Business Automation System',
-      description: 'Developing a comprehensive, full-stack business automation platform utilizing the complete PERN stack to manage core business processes.',
-      tech: ['React', 'Node.js', 'Express', 'PostgreSQL'],
-    },
-    {
-      title: 'Training Module',
-      description: 'Architected and deployed a robust training web application leveraging the PERN stack for efficient user education and knowledge transfer.',
-      tech: ['React', 'Node.js', 'Express', 'PostgreSQL'],
-    },
-    {
-      title: 'Management Dashboards',
-      description: 'Designed specialized Attendance Marking and Task Dashboards, providing both end-users and MDs with critical operational metrics.',
-      tech: ['React', 'Tailwind CSS', 'Dashboard UI'],
-    },
-    {
-      title: 'Internal MIS Systems',
-      description: 'Created and optimized a Checklist MIS and a Flow Management System to standardize organizational process efficiency.',
-      tech: ['Google Apps Script', 'Data Management', 'React'],
-    }
-  ];
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-32 px-4 max-w-7xl mx-auto relative z-10">
-      <div className="project-header text-center mb-20">
-        <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">
-          Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Works</span>
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
-          A showcase of my enterprise-level applications and automated business workflows.
-        </p>
-      </div>
-      
-      <div className="projects-grid grid md:grid-cols-2 gap-8 lg:gap-10">
-        {projects.map((project, idx) => (
-          <div 
-            key={idx} 
-            ref={el => cardsRef.current[idx] = el}
-            className="group relative p-[1px] rounded-[2rem] bg-gradient-to-b from-slate-300 to-slate-100 dark:from-white/10 dark:to-white/5 hover:from-cyan-500 hover:to-blue-600 transition-all duration-700 shadow-lg hover:shadow-cyan-500/25"
-          >
-            <div className="relative h-full bg-white dark:bg-[#0B0F19] p-8 md:p-10 rounded-[2rem] flex flex-col justify-between overflow-hidden">
-              {/* Decorative top gradient */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              
-              <div>
-                <div className="flex justify-between items-start mb-6">
-                  <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-slate-50 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-blue-500 transition-all duration-300">
+    <section id="projects" ref={sectionRef} className="py-24 md:py-28 px-5 sm:px-8 relative z-10">
+      <div className="section-rule mb-24" />
+
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-xs font-mono-tech tracking-[0.2em] text-[#34d399] uppercase">
+                02 / Selected Work
+              </span>
+              <span className="h-[1px] w-10 bg-[#34d399]/40" />
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#edf5f0]">
+              Systems shipped in{' '}
+              <span className="font-serif-accent italic font-normal text-[#a7f3d0]">
+                production.
+              </span>
+            </h2>
+          </div>
+          <p className="text-sm text-[#8ca396] max-w-md">
+            Each project is built around clear data models, maintainable UI components, and
+            measurable reductions in manual operational effort.
+          </p>
+        </div>
+
+        {/* Architectural Project Index */}
+        <div className="grid md:grid-cols-2 gap-5">
+          {PROJECTS.map((project) => {
+            const Icon = project.icon;
+            const isExpanded = expandedId === project.id;
+
+            return (
+              <article
+                key={project.id}
+                className="proj-card opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] hover:border-[#34d399]/30 transition-colors duration-300 flex flex-col justify-between p-6 sm:p-7"
+              >
+                <div>
+                  {/* Top Meta Row */}
+                  <div className="flex items-start justify-between gap-4 mb-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-lg border border-[#34d399]/25 bg-[#0b1812] flex items-center justify-center text-[#34d399]">
+                        <Icon size={17} />
+                      </div>
+                      <span className="text-xs font-mono-tech text-[#52675c]">
+                        PROJECT {project.index}
+                      </span>
+                    </div>
+
+                    {project.jumpTo && (
+                      <a
+                        href={project.jumpTo}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#34d399]/30 bg-[#0b1912] text-[11px] font-mono-tech text-[#34d399] hover:bg-[#10b981] hover:text-[#050907] transition-colors"
+                      >
+                        <span>Inspect Suite &amp; Finance</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Title & Summary */}
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#edf5f0] mb-1.5">
                     {project.title}
                   </h3>
-                  <a href="#" className="p-3 bg-slate-50 dark:bg-white/5 rounded-full hover:bg-cyan-50 dark:hover:bg-cyan-500/10 text-slate-400 hover:text-cyan-500 transition-colors">
-                    <ExternalLink size={20} />
-                  </a>
+                  <p className="text-xs font-mono-tech text-[#34d399]/90 mb-4">
+                    {project.subtitle}
+                  </p>
+                  <p className="text-sm text-[#8ca396] leading-relaxed mb-5">
+                    {project.summary}
+                  </p>
+
+                  {/* Expandable Engineering Spec */}
+                  <div className="border-t border-[#a7f3d0]/10 pt-4 mb-5">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedId(isExpanded ? null : project.id)}
+                      className="w-full flex items-center justify-between text-xs font-mono-tech text-[#a7f3d0] hover:text-[#34d399] transition-colors cursor-pointer"
+                    >
+                      <span>{isExpanded ? 'Hide architecture spec' : 'Inspect architecture spec'}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-4 space-y-3 rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-4 text-xs leading-relaxed">
+                        <div>
+                          <span className="block font-mono-tech text-[10px] uppercase text-[#52675c] mb-1">
+                            Problem
+                          </span>
+                          <p className="text-[#8ca396]">{project.problem}</p>
+                        </div>
+                        <div>
+                          <span className="block font-mono-tech text-[10px] uppercase text-[#34d399] mb-1">
+                            Implementation
+                          </span>
+                          <p className="text-[#edf5f0]/90">{project.architecture}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <p className="text-slate-600 dark:text-slate-400 mb-8 text-lg leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                {project.tech.map((tech, i) => (
-                  <span key={i} className="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-700 dark:text-slate-300">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
+
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded border border-[#a7f3d0]/10 bg-[#070d0a] text-[11px] font-mono-tech text-[#8ca396]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

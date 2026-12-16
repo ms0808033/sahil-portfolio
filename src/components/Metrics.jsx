@@ -1,28 +1,99 @@
-import React from 'react';
-import { Zap, Target } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { animate, stagger } from 'animejs';
+
+const METRICS = [
+  {
+    target: 12,
+    suffix: '+',
+    label: 'Bizzomation Modules Built',
+    detail: 'IMS, CRM, HR Payroll, Attendance, Recruitment, Chat, Scoring & Finance',
+  },
+  {
+    target: 3,
+    suffix: '-Way',
+    label: 'Finance Reconciliation Flow',
+    detail: 'GST Data × Tally Data × Audit Exception Queue',
+  },
+  {
+    target: 2,
+    suffix: ' Platforms',
+    label: 'Web + React Native App',
+    detail: 'Shared PERN backend serving web dashboards & mobile workspace',
+  },
+  {
+    target: 100,
+    suffix: '%',
+    label: 'Automated MIS Pipelines',
+    detail: 'Apps Script & PostgreSQL workflows replacing manual sheets',
+  },
+];
 
 const Metrics = () => {
+  const sectionRef = useRef(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+
+          animate(el.querySelectorAll('.metric-cell'), {
+            opacity: [0, 1],
+            translateY: [18, 0],
+            duration: 600,
+            delay: stagger(80),
+            ease: 'outExpo',
+          });
+
+          const counters = el.querySelectorAll('.metric-number');
+          counters.forEach((node) => {
+            const target = Number(node.dataset.target || 0);
+            const obj = { val: 0 };
+            animate(obj, {
+              val: target,
+              duration: 1100,
+              ease: 'outExpo',
+              onUpdate: () => {
+                node.textContent = String(Math.round(obj.val));
+              },
+            });
+          });
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 px-4 max-w-6xl mx-auto relative z-10">
-      <div className="grid md:grid-cols-2 gap-8">
-        <div className="p-8 rounded-3xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500">
-          <div className="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-500/20 flex items-center justify-center mb-6">
-            <Zap className="text-purple-600 dark:text-purple-400" size={28} />
-          </div>
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Performance Highlights</h3>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            Optimized frontend rendering across complex dashboards and streamlined Google Apps Script integrations for seamless, high-speed backend automation.
-          </p>
-        </div>
-        
-        <div className="p-8 rounded-3xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-500">
-          <div className="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-500/20 flex items-center justify-center mb-6">
-            <Target className="text-cyan-600 dark:text-cyan-400" size={28} />
-          </div>
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Current Targets</h3>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            Expanding expertise in advanced PostgreSQL query optimization and building modular, highly scalable UI component libraries for enterprise applications.
-          </p>
+    <section id="metrics" ref={sectionRef} className="py-16 md:py-20 px-5 sm:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#a7f3d0]/12 rounded-xl bg-[#0a110d] divide-y sm:divide-y-0 sm:divide-x divide-[#a7f3d0]/10 overflow-hidden">
+          {METRICS.map((item) => (
+            <div key={item.label} className="metric-cell opacity-0 p-6 sm:p-7">
+              <div className="flex items-baseline gap-0.5 mb-2">
+                <span
+                  className="metric-number text-3xl sm:text-4xl font-bold text-[#edf5f0] tabular-nums"
+                  data-target={item.target}
+                >
+                  0
+                </span>
+                {item.suffix && (
+                  <span className="text-2xl sm:text-3xl font-bold text-[#34d399]">
+                    {item.suffix}
+                  </span>
+                )}
+              </div>
+              <p className="text-sm font-semibold text-[#edf5f0] mb-1">{item.label}</p>
+              <p className="text-xs text-[#52675c] leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
