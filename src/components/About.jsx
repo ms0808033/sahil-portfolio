@@ -55,21 +55,21 @@ const About = () => {
   }, []);
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 md:py-28 px-5 sm:px-8 relative z-10">
-      <div className="section-rule mb-24" />
+    <section id="about" ref={sectionRef} className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="section-rule mb-16 sm:mb-24" />
 
       <div className="max-w-6xl mx-auto">
-        <div className="about-reveal opacity-0 flex items-center gap-3 mb-12">
+        <div className="about-reveal opacity-0 flex items-center gap-3 mb-8 sm:mb-12">
           <span className="text-xs font-mono-tech tracking-[0.2em] text-[#34d399] uppercase">
             04 / Background
           </span>
           <span className="h-[1px] w-10 bg-[#34d399]/40" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Portrait Column */}
-          <div className="about-reveal opacity-0 lg:col-span-4">
-            <div className="rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] p-3">
+        <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Portrait Column — constrained cleanly on mobile, side-by-side on tablet+ */}
+          <div className="about-reveal opacity-0 md:col-span-5 lg:col-span-4 max-w-[320px] sm:max-w-[340px] md:max-w-none mx-auto md:mx-0 w-full">
+            <div className="rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] p-2.5 sm:p-3">
               <div className="relative rounded-lg overflow-hidden bg-[#060b08]">
                 <img
                   src={myPhoto}
@@ -93,8 +93,8 @@ const About = () => {
           </div>
 
           {/* Narrative & Timeline Column */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6 sm:p-8">
+          <div className="md:col-span-7 lg:col-span-8 space-y-5 sm:space-y-6">
+            <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-5 sm:p-7 lg:p-8">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#edf5f0] mb-4">
                 Where backend accounting truth meets{' '}
                 <span className="font-serif-accent italic font-normal text-[#34d399]">
@@ -117,7 +117,7 @@ const About = () => {
             </div>
 
             {/* Experience & Disciplines */}
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
               <div className="about-reveal opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6">
                 <span className="block text-[11px] font-mono-tech uppercase tracking-wider text-[#52675c] mb-5">
                   Experience &amp; Roles

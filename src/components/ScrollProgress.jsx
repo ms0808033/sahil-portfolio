@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate } from 'animejs';
+import { ArrowUp } from 'lucide-react';
 
 const SECTIONS = [
   { id: 'top', label: 'Overview', index: '00' },
@@ -15,6 +16,7 @@ const ScrollProgress = () => {
   const railDotRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [activeId, setActiveId] = useState('top');
+  const [showMobilePill, setShowMobilePill] = useState(false);
 
   useEffect(() => {
     let rafId = null;
@@ -28,8 +30,8 @@ const ScrollProgress = () => {
         barRef.current.style.transform = `scaleX(${ratio})`;
       }
       setProgress(Math.round(ratio * 100));
+      setShowMobilePill(scrollTop > 260);
 
-      // Determine active section based on scroll position
       let current = 'top';
       for (let i = SECTIONS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SECTIONS[i].id);
@@ -82,6 +84,8 @@ const ScrollProgress = () => {
     }
   };
 
+  const activeSection = SECTIONS.find((s) => s.id === activeId) || SECTIONS[0];
+
   return (
     <>
       {/* Top 2px precision scroll indicator */}
@@ -103,7 +107,6 @@ const ScrollProgress = () => {
         </div>
 
         <div className="relative flex flex-col">
-          {/* Active sliding indicator */}
           <div
             ref={railDotRef}
             className="absolute right-0 top-[11px] w-[14px] h-[2px] bg-[#34d399] rounded-full pointer-events-none"
@@ -139,6 +142,27 @@ const ScrollProgress = () => {
           })}
         </div>
       </aside>
+
+      {/* Mobile & Tablet Compact Scroll Telemetry Pill */}
+      <div
+        className={`2xl:hidden fixed bottom-4 right-4 z-[60] transition-all duration-300 ${
+          showMobilePill
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-3 pointer-events-none'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => scrollTo('top')}
+          aria-label="Scroll back to top"
+          className="flex items-center gap-2 px-3 py-2 rounded-full border border-[#34d399]/30 bg-[#070d0a]/92 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.6)] text-[11px] font-mono-tech text-[#edf5f0] active:scale-95 transition-transform cursor-pointer"
+        >
+          <span className="text-[#34d399] tabular-nums">{String(progress).padStart(2, '0')}%</span>
+          <span className="text-[#52675c]">·</span>
+          <span className="hidden sm:inline text-[#8ca396]">{activeSection.label}</span>
+          <ArrowUp size={13} className="text-[#34d399]" />
+        </button>
+      </div>
     </>
   );
 };

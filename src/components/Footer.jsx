@@ -9,9 +9,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#a7f3d0]/10 bg-[#040705] relative z-10">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[#a7f3d0]/8">
+    <footer className="border-t border-[#a7f3d0]/10 bg-[#040705] relative z-10 pb-14 2xl:pb-0">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8 pb-8 border-b border-[#a7f3d0]/8">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-md border border-[#34d399]/30 bg-[#0b1510] flex items-center justify-center font-mono-tech text-xs font-semibold text-[#34d399]">
               MS
@@ -24,7 +24,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap gap-6">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2.5">
             {[
               { label: 'Bizzomation', href: '#bizzomation' },
               { label: 'Work', href: '#projects' },

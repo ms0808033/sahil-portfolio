@@ -92,8 +92,8 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 md:py-28 px-5 sm:px-8 relative z-10">
-      <div className="section-rule mb-24" />
+    <section id="projects" ref={sectionRef} className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="section-rule mb-16 sm:mb-24" />
 
       <div className="max-w-6xl mx-auto">
         {/* Header */}
@@ -119,7 +119,7 @@ const Projects = () => {
         </div>
 
         {/* Architectural Project Index */}
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {PROJECTS.map((project) => {
             const Icon = project.icon;
             const isExpanded = expandedId === project.id;
@@ -127,7 +127,7 @@ const Projects = () => {
             return (
               <article
                 key={project.id}
-                className="proj-card opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] hover:border-[#34d399]/30 transition-colors duration-300 flex flex-col justify-between p-6 sm:p-7"
+                className="proj-card opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] hover:border-[#34d399]/30 transition-colors duration-300 flex flex-col justify-between p-5 sm:p-6 lg:p-7"
               >
                 <div>
                   {/* Top Meta Row */}
@@ -164,11 +164,11 @@ const Projects = () => {
                   </p>
 
                   {/* Expandable Engineering Spec */}
-                  <div className="border-t border-[#a7f3d0]/10 pt-4 mb-5">
+                  <div className="border-t border-[#a7f3d0]/10 pt-3.5 mb-5">
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                      className="w-full flex items-center justify-between text-xs font-mono-tech text-[#a7f3d0] hover:text-[#34d399] transition-colors cursor-pointer"
+                      className="w-full py-1.5 flex items-center justify-between text-xs font-mono-tech text-[#a7f3d0] hover:text-[#34d399] transition-colors cursor-pointer"
                     >
                       <span>{isExpanded ? 'Hide architecture spec' : 'Inspect architecture spec'}</span>
                       <ChevronDown

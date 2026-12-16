@@ -80,7 +80,7 @@ const Hero = () => {
     <section
       id="top"
       ref={rootRef}
-      className="relative pt-28 pb-20 md:pt-36 md:pb-28 px-5 sm:px-8 overflow-hidden"
+      className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Subtle architectural grid masked cleanly at edges */}
       <div
@@ -100,15 +100,15 @@ const Hero = () => {
           {/* Left Column: Editorial Introduction */}
           <div className="lg:col-span-7">
             {/* Eyebrow */}
-            <div className="hero-eyebrow opacity-0 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md border border-[#a7f3d0]/12 bg-[#0a110d] mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
-              <span className="text-[11px] font-mono-tech uppercase tracking-[0.16em] text-[#8ca396]">
+            <div className="hero-eyebrow opacity-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#a7f3d0]/12 bg-[#0a110d] mb-5 sm:mb-7 max-w-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#8ca396] truncate">
                 Full Stack Developer &amp; MIS Executive · India
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-[#edf5f0] mb-6">
+            <h1 className="text-[32px] sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] leading-[1.08] sm:leading-[1.06] text-[#edf5f0] mb-5 sm:mb-6">
               <span className="block overflow-hidden">
                 <span className="hero-line opacity-0 block">Engineering interfaces</span>
               </span>
@@ -134,17 +134,17 @@ const Hero = () => {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-12">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-3.5 mb-9 sm:mb-12">
               <a
                 href="#bizzomation"
-                className="hero-cta opacity-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-sm transition-colors duration-200"
+                className="hero-cta opacity-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-sm transition-colors duration-200"
               >
                 <span>Inspect Bizzomation</span>
                 <ArrowDownRight size={16} />
               </a>
               <a
                 href="#projects"
-                className="hero-cta opacity-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#a7f3d0]/14 bg-[#0a110d] hover:bg-[#101a14] hover:border-[#34d399]/35 text-[#edf5f0] font-medium text-sm transition-colors duration-200"
+                className="hero-cta opacity-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-lg border border-[#a7f3d0]/14 bg-[#0a110d] hover:bg-[#101a14] hover:border-[#34d399]/35 text-[#edf5f0] font-medium text-sm transition-colors duration-200"
               >
                 <span>Selected Work</span>
                 <ArrowRight size={15} className="text-[#8ca396]" />
@@ -197,8 +197,8 @@ const Hero = () => {
               </div>
 
               {/* SVG Pipeline Diagram Animated via Anime.js */}
-              <div className="p-5 sm:p-6">
-                <div className="relative rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-4 mb-4">
+              <div className="p-4 sm:p-6">
+                <div className="relative rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-3.5 sm:p-4 mb-4">
                   <div className="flex items-center justify-between text-[10px] font-mono-tech text-[#52675c] mb-3">
                     <span>INGESTION &amp; MATCHING FLOW</span>
                     <span className="text-[#34d399]">3-WAY SYNC</span>
@@ -206,20 +206,20 @@ const Hero = () => {
 
                   {/* Nodes + SVG Connectors */}
                   <div className="relative">
-                    <div className="grid grid-cols-2 gap-3 mb-7">
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3 mb-7">
                       <div className="rounded-md border border-[#a7f3d0]/12 bg-[#0b1410] p-2.5">
                         <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#a7f3d0] mb-0.5">
-                          <FileSpreadsheet size={12} className="text-[#34d399]" />
+                          <FileSpreadsheet size={12} className="text-[#34d399] shrink-0" />
                           <span>GST Data</span>
                         </div>
-                        <p className="text-[11px] text-[#52675c]">GSTR-1 / 2B / 3B JSON</p>
+                        <p className="text-[10px] sm:text-[11px] text-[#52675c]">GSTR-1 / 2B / 3B</p>
                       </div>
                       <div className="rounded-md border border-[#a7f3d0]/12 bg-[#0b1410] p-2.5">
                         <div className="flex items-center gap-1.5 text-[11px] font-mono-tech text-[#a7f3d0] mb-0.5">
-                          <Database size={12} className="text-[#34d399]" />
+                          <Database size={12} className="text-[#34d399] shrink-0" />
                           <span>Tally Data</span>
                         </div>
-                        <p className="text-[11px] text-[#52675c]">Ledgers &amp; Vouchers</p>
+                        <p className="text-[10px] sm:text-[11px] text-[#52675c]">Ledgers &amp; Vouchers</p>
                       </div>
                     </div>
 

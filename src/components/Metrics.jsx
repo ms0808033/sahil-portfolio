@@ -72,11 +72,11 @@ const Metrics = () => {
   }, []);
 
   return (
-    <section id="metrics" ref={sectionRef} className="py-16 md:py-20 px-5 sm:px-8 relative z-10">
+    <section id="metrics" ref={sectionRef} className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#a7f3d0]/12 rounded-xl bg-[#0a110d] divide-y sm:divide-y-0 sm:divide-x divide-[#a7f3d0]/10 overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[#a7f3d0]/10 border border-[#a7f3d0]/12 rounded-xl overflow-hidden">
           {METRICS.map((item) => (
-            <div key={item.label} className="metric-cell opacity-0 p-6 sm:p-7">
+            <div key={item.label} className="metric-cell opacity-0 bg-[#0a110d] p-5 sm:p-6 lg:p-7">
               <div className="flex items-baseline gap-0.5 mb-2">
                 <span
                   className="metric-number text-3xl sm:text-4xl font-bold text-[#edf5f0] tabular-nums"

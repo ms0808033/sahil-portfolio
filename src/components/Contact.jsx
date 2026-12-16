@@ -47,8 +47,8 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-24 md:py-32 px-5 sm:px-8 relative z-10">
-      <div className="section-rule mb-24" />
+    <section id="contact" ref={sectionRef} className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="section-rule mb-16 sm:mb-24" />
 
       <div className="max-w-6xl mx-auto">
         <div className="contact-reveal opacity-0 flex items-center gap-3 mb-10">
@@ -58,9 +58,9 @@ const Contact = () => {
           <span className="h-[1px] w-10 bg-[#34d399]/40" />
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* Main Inquiry Panel */}
-          <div className="contact-reveal opacity-0 lg:col-span-7 rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div className="contact-reveal opacity-0 lg:col-span-7 rounded-xl border border-[#a7f3d0]/14 bg-[#0a110d] p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
             <div className="absolute inset-0 dot-matrix opacity-35 pointer-events-none" />
             <div className="relative z-10">
               <h2 className="text-3xl sm:text-4xl font-bold text-[#edf5f0] mb-4 leading-tight">
@@ -76,12 +76,12 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center gap-3">
+            <div className="relative z-10 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3">
               <a
                 href={hireMeLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050907] font-semibold text-sm transition-colors"
               >
                 <MessageCircle size={16} />
                 <span>Message on WhatsApp</span>
@@ -90,7 +90,7 @@ const Contact = () => {
 
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#a7f3d0]/14 bg-[#060b08] hover:border-[#34d399]/40 text-[#edf5f0] font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-lg border border-[#a7f3d0]/14 bg-[#060b08] hover:border-[#34d399]/40 text-[#edf5f0] font-medium text-sm transition-colors"
               >
                 <Mail size={16} className="text-[#34d399]" />
                 <span>Send Email</span>
@@ -99,8 +99,8 @@ const Contact = () => {
           </div>
 
           {/* Direct Channels */}
-          <div className="contact-reveal opacity-0 lg:col-span-5 flex flex-col gap-4">
-            <div className="rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-5 flex items-center justify-between gap-4">
+          <div className="contact-reveal opacity-0 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div className="sm:col-span-2 lg:col-span-1 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-4 sm:p-5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-10 h-10 rounded-lg border border-[#34d399]/25 bg-[#0b1812] flex items-center justify-center text-[#34d399] shrink-0">
                   <Mail size={17} />

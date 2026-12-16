@@ -78,8 +78,8 @@ const TechStack = () => {
   }, []);
 
   return (
-    <section id="stack" ref={sectionRef} className="py-24 md:py-28 px-5 sm:px-8 relative z-10">
-      <div className="section-rule mb-24" />
+    <section id="stack" ref={sectionRef} className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="section-rule mb-16 sm:mb-24" />
 
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -103,11 +103,13 @@ const TechStack = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-5">
-          {STACK_LAYERS.map((layer) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {STACK_LAYERS.map((layer, idx) => (
             <div
               key={layer.code}
-              className="stack-col opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-6 flex flex-col justify-between hover:border-[#34d399]/30 transition-colors"
+              className={`stack-col opacity-0 rounded-xl border border-[#a7f3d0]/12 bg-[#0a110d] p-5 sm:p-6 flex flex-col justify-between hover:border-[#34d399]/30 transition-colors ${
+                idx === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+              }`}
             >
               <div>
                 <span className="block text-[11px] font-mono-tech text-[#34d399] tracking-wider mb-2">
@@ -117,19 +119,23 @@ const TechStack = () => {
                 <p className="text-xs text-[#8ca396] leading-relaxed mb-6">{layer.description}</p>
               </div>
 
-              <div className="space-y-2.5">
+              <div
+                className={`grid gap-2.5 ${
+                  idx === 2 ? 'grid-cols-1 sm:grid-cols-3 lg:grid-cols-1' : 'grid-cols-1'
+                }`}
+              >
                 {layer.items.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.name}
-                      className="flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <Icon size={15} className="text-[#34d399] shrink-0" />
-                        <span className="text-xs font-medium text-[#edf5f0]">{item.name}</span>
+                        <span className="text-xs font-medium text-[#edf5f0] truncate">{item.name}</span>
                       </div>
-                      <span className="text-[11px] font-mono-tech text-[#52675c]">
+                      <span className="text-[11px] font-mono-tech text-[#52675c] shrink-0">
                         {item.role}
                       </span>
                     </div>

@@ -396,9 +396,9 @@ const BizzomationShowcase = () => {
     <section
       id="bizzomation"
       ref={sectionRef}
-      className="py-24 md:py-32 px-5 sm:px-8 relative z-10"
+      className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 relative z-10"
     >
-      <div className="section-rule mb-24" />
+      <div className="section-rule mb-16 sm:mb-24" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Heading */}
@@ -516,27 +516,32 @@ const BizzomationShowcase = () => {
                     setSelectedModule(mod.id);
                     if (mod.id === 'finance') setActiveTab('reconcile');
                   }}
-                  className={`text-left p-3 rounded-lg border transition-all cursor-pointer ${
+                  className={`text-left p-3 sm:p-3.5 rounded-lg border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                     isSelected
                       ? 'border-[#34d399]/50 bg-[#0d1c14]'
                       : 'border-[#a7f3d0]/10 bg-[#060b08] hover:border-[#a7f3d0]/25'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center justify-between gap-2">
                     <Icon
                       size={14}
-                      className={isSelected ? 'text-[#34d399]' : 'text-[#8ca396]'}
+                      className={`${isSelected ? 'text-[#34d399]' : 'text-[#8ca396]'} shrink-0`}
                     />
-                    <span className="text-[10px] font-mono-tech text-[#52675c]">
+                    <span className="hidden sm:inline text-[10px] font-mono-tech text-[#52675c] truncate">
                       {mod.surface}
                     </span>
                   </div>
-                  <div
-                    className={`text-xs font-semibold ${
-                      isSelected ? 'text-[#edf5f0]' : 'text-[#a7f3d0]/85'
-                    }`}
-                  >
-                    {mod.name}
+                  <div>
+                    <div
+                      className={`text-xs font-semibold leading-snug ${
+                        isSelected ? 'text-[#edf5f0]' : 'text-[#a7f3d0]/85'
+                      }`}
+                    >
+                      {mod.name}
+                    </div>
+                    <span className="sm:hidden block text-[10px] font-mono-tech text-[#52675c] mt-0.5 truncate">
+                      {mod.surface}
+                    </span>
                   </div>
                 </button>
               );
@@ -544,12 +549,12 @@ const BizzomationShowcase = () => {
           </div>
 
           {/* Selected Module Detail Bar */}
-          <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="px-2 py-0.5 rounded bg-[#064e3b]/60 text-[10px] font-mono-tech text-[#34d399]">
+          <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] px-3.5 sm:px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5">
+              <span className="self-start px-2 py-0.5 rounded bg-[#064e3b]/60 text-[10px] font-mono-tech text-[#34d399] shrink-0">
                 {activeSuiteModule.name}
               </span>
-              <span className="text-xs text-[#8ca396]">{activeSuiteModule.summary}</span>
+              <span className="text-xs text-[#8ca396] leading-relaxed">{activeSuiteModule.summary}</span>
             </div>
             <span className="text-[11px] font-mono-tech text-[#52675c] shrink-0">
               Surface: {activeSuiteModule.surface}
@@ -560,9 +565,9 @@ const BizzomationShowcase = () => {
         {/* Interactive Finance & Mobile Workbench */}
         <div className="bizz-reveal opacity-0 rounded-xl border border-[#a7f3d0]/14 bg-[#080f0b] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.5)]">
           {/* Workbench Toolbar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-5 py-4 border-b border-[#a7f3d0]/10 bg-[#0a130e]">
-            <div className="flex items-center gap-3">
-              <ShieldCheck size={16} className="text-[#34d399]" />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 px-4 sm:px-5 py-4 border-b border-[#a7f3d0]/10 bg-[#0a130e]">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck size={16} className="text-[#34d399] shrink-0" />
               <span className="text-xs font-mono-tech text-[#edf5f0]">
                 Bizzomation / Finance &amp; Platform Workbench
               </span>
@@ -571,9 +576,9 @@ const BizzomationShowcase = () => {
               </span>
             </div>
 
-            {/* Module Tabs */}
+            {/* Module Tabs — horizontal swipe strip on mobile, wrap on tablet+ */}
             <div
-              className="flex flex-wrap gap-1.5"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 sm:flex-wrap"
               role="tablist"
               aria-label="Bizzomation Workbench Tabs"
             >
@@ -587,7 +592,7 @@ const BizzomationShowcase = () => {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono-tech transition-colors cursor-pointer ${
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md text-xs font-mono-tech transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#10b981] text-[#050907] font-semibold'
                         : 'bg-[#0e1913] text-[#8ca396] border border-[#a7f3d0]/10 hover:text-[#edf5f0] hover:border-[#34d399]/30'
@@ -602,7 +607,7 @@ const BizzomationShowcase = () => {
           </div>
 
           {/* Tab Panel Content */}
-          <div ref={panelRef} className="p-5 sm:p-6">
+          <div ref={panelRef} className="p-4 sm:p-6">
             {activeTab === 'reconcile' && (
               <div>
                 {/* Summary Bar + Controls */}
@@ -643,8 +648,8 @@ const BizzomationShowcase = () => {
                   </div>
 
                   {/* Filter + Search */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="relative">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="relative w-full sm:w-52">
                       <Search
                         size={13}
                         className="absolute left-3 top-1/2 -translate-y-1/2 text-[#52675c]"
@@ -654,32 +659,85 @@ const BizzomationShowcase = () => {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Filter party or invoice..."
-                        className="pl-8 pr-3 py-1.5 rounded-md border border-[#a7f3d0]/12 bg-[#060b08] text-xs font-mono-tech text-[#edf5f0] placeholder:text-[#52675c] focus:outline-none focus:border-[#34d399]/50 w-48"
+                        className="w-full pl-8 pr-3 py-2 sm:py-1.5 rounded-md border border-[#a7f3d0]/12 bg-[#060b08] text-xs font-mono-tech text-[#edf5f0] placeholder:text-[#52675c] focus:outline-none focus:border-[#34d399]/50"
                       />
                     </div>
-                    {[
-                      { key: 'all', label: 'All' },
-                      { key: 'matched', label: 'Matched' },
-                      { key: 'mismatch', label: 'Discrepancies' },
-                    ].map((f) => (
-                      <button
-                        key={f.key}
-                        type="button"
-                        onClick={() => setReconFilter(f.key)}
-                        className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech transition-colors cursor-pointer ${
-                          reconFilter === f.key
-                            ? 'bg-[#13261d] text-[#34d399] border border-[#34d399]/35'
-                            : 'bg-[#0b1410] text-[#8ca396] border border-[#a7f3d0]/10 hover:text-[#edf5f0]'
-                        }`}
-                      >
-                        {f.label}
-                      </button>
-                    ))}
+                    <div className="grid grid-cols-3 sm:flex gap-1.5">
+                      {[
+                        { key: 'all', label: 'All' },
+                        { key: 'matched', label: 'Matched' },
+                        { key: 'mismatch', label: 'Discrepancies' },
+                      ].map((f) => (
+                        <button
+                          key={f.key}
+                          type="button"
+                          onClick={() => setReconFilter(f.key)}
+                          className={`px-2.5 py-2 sm:py-1.5 rounded-md text-[11px] font-mono-tech transition-colors cursor-pointer text-center ${
+                            reconFilter === f.key
+                              ? 'bg-[#13261d] text-[#34d399] border border-[#34d399]/35'
+                              : 'bg-[#0b1410] text-[#8ca396] border border-[#a7f3d0]/10 hover:text-[#edf5f0]'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Reconciliation Ledger Table */}
-                <div className="ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
+                {/* Mobile Stacked Cards (< md) */}
+                <div className="md:hidden space-y-2.5">
+                  {filteredRecon.length === 0 ? (
+                    <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] py-8 px-4 text-center text-xs font-mono-tech text-[#52675c]">
+                      No reconciliation entries match your current filter.
+                    </div>
+                  ) : (
+                    filteredRecon.map((row) => (
+                      <div
+                        key={row.invoiceNo}
+                        className="rounded-lg border border-[#a7f3d0]/12 bg-[#060b08] p-3.5 space-y-2.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <span className="block font-mono-tech text-[11px] text-[#a7f3d0]">
+                              {row.invoiceNo}
+                            </span>
+                            <h4 className="text-sm font-medium text-[#edf5f0] truncate">
+                              {row.party}
+                            </h4>
+                          </div>
+                          <div className="shrink-0">{renderStatusBadge(row.status)}</div>
+                        </div>
+
+                        <p className="text-[11px] text-[#52675c]">{row.note}</p>
+
+                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#a7f3d0]/8 text-xs font-mono-tech">
+                          <div>
+                            <span className="block text-[10px] text-[#52675c]">GST Tax</span>
+                            <span className="text-[#edf5f0] tabular-nums">{row.gstTax}</span>
+                          </div>
+                          <div>
+                            <span className="block text-[10px] text-[#52675c]">Tally Tax</span>
+                            <span className="text-[#8ca396] tabular-nums">{row.tallyTax}</span>
+                          </div>
+                          <div className="text-right">
+                            <span className="block text-[10px] text-[#52675c]">Delta</span>
+                            <span
+                              className={`tabular-nums ${
+                                row.delta === '₹0' ? 'text-[#52675c]' : 'text-[#e5a93b]'
+                              }`}
+                            >
+                              {row.delta}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* Tablet & Desktop Table (md+) */}
+                <div className="hidden md:block ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
                   <table className="w-full text-left border-collapse min-w-[740px]">
                     <thead>
                       <tr className="border-b border-[#a7f3d0]/10 bg-[#09110d] text-[11px] font-mono-tech uppercase text-[#52675c]">
@@ -744,7 +802,43 @@ const BizzomationShowcase = () => {
                     GSTIN Checksum + ITC Rule Validation
                   </span>
                 </div>
-                <div className="ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
+
+                {/* Mobile GST Cards (< md) */}
+                <div className="md:hidden space-y-2.5">
+                  {GST_RECORDS.map((row) => (
+                    <div
+                      key={row.invoiceNo}
+                      className="rounded-lg border border-[#a7f3d0]/12 bg-[#060b08] p-3.5 space-y-2.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="block font-mono-tech text-[11px] text-[#a7f3d0]">
+                            {row.invoiceNo} · {row.returnType}
+                          </span>
+                          <h4 className="text-sm font-medium text-[#edf5f0] truncate">
+                            {row.supplier}
+                          </h4>
+                          <span className="block font-mono-tech text-[10px] text-[#52675c] mt-0.5">
+                            GSTIN: {row.gstin}
+                          </span>
+                        </div>
+                        <div className="shrink-0">{renderStatusBadge(row.itcStatus)}</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#a7f3d0]/8 text-xs font-mono-tech">
+                        <div>
+                          <span className="block text-[10px] text-[#52675c]">Taxable Value</span>
+                          <span className="text-[#edf5f0] tabular-nums">{row.taxable}</span>
+                        </div>
+                        <div className="text-right">
+                          <span className="block text-[10px] text-[#52675c]">Total GST</span>
+                          <span className="text-[#34d399] tabular-nums">{row.gstAmount}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
                   <table className="w-full text-left border-collapse min-w-[720px]">
                     <thead>
                       <tr className="border-b border-[#a7f3d0]/10 bg-[#09110d] text-[11px] font-mono-tech uppercase text-[#52675c]">
@@ -797,7 +891,43 @@ const BizzomationShowcase = () => {
                     Purchase · Journal · Debit Note Register
                   </span>
                 </div>
-                <div className="ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
+
+                {/* Mobile Tally Cards (< md) */}
+                <div className="md:hidden space-y-2.5">
+                  {TALLY_RECORDS.map((row) => (
+                    <div
+                      key={row.voucherNo}
+                      className="rounded-lg border border-[#a7f3d0]/12 bg-[#060b08] p-3.5 space-y-2.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="block font-mono-tech text-[11px] text-[#a7f3d0]">
+                            {row.voucherNo} · {row.voucherType}
+                          </span>
+                          <h4 className="text-sm font-medium text-[#edf5f0] truncate">
+                            {row.ledger}
+                          </h4>
+                          <span className="block font-mono-tech text-[10px] text-[#52675c] mt-0.5">
+                            {row.date}
+                          </span>
+                        </div>
+                        <div className="shrink-0">{renderStatusBadge(row.syncState)}</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#a7f3d0]/8 text-xs font-mono-tech">
+                        <div>
+                          <span className="block text-[10px] text-[#52675c]">Assessable</span>
+                          <span className="text-[#edf5f0] tabular-nums">{row.assessable}</span>
+                        </div>
+                        <div className="text-right">
+                          <span className="block text-[10px] text-[#52675c]">Booked Tax</span>
+                          <span className="text-[#34d399] tabular-nums">{row.bookedTax}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block ledger-scroll overflow-x-auto rounded-lg border border-[#a7f3d0]/10 bg-[#060b08]">
                   <table className="w-full text-left border-collapse min-w-[720px]">
                     <thead>
                       <tr className="border-b border-[#a7f3d0]/10 bg-[#09110d] text-[11px] font-mono-tech uppercase text-[#52675c]">
@@ -943,10 +1073,10 @@ const BizzomationShowcase = () => {
             )}
 
             {activeTab === 'architecture' && (
-              <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-5 sm:p-7">
-                <div className="grid md:grid-cols-3 gap-4 items-center">
+              <div className="rounded-lg border border-[#a7f3d0]/10 bg-[#060b08] p-4 sm:p-6 lg:p-7">
+                <div className="grid lg:grid-cols-3 gap-4 items-center">
                   {/* Left: Client & Ingestion Sources */}
-                  <div className="space-y-3">
+                  <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3">
                     <div className="rounded-lg border border-[#a7f3d0]/12 bg-[#0b1410] p-4">
                       <span className="block text-[10px] font-mono-tech text-[#34d399] uppercase mb-1">
                         Client Layer
@@ -980,10 +1110,13 @@ const BizzomationShowcase = () => {
                   </div>
 
                   {/* Center: SVG Wires + PostgreSQL Engine */}
-                  <div className="flex flex-col items-center justify-center py-2">
+                  <div className="flex flex-col items-center justify-center py-1 lg:py-2">
+                    <div className="lg:hidden text-[11px] font-mono-tech text-[#34d399] mb-2">
+                      ↓
+                    </div>
                     <svg
                       viewBox="0 0 260 46"
-                      className="w-full max-w-[260px] h-11 hidden md:block mb-2"
+                      className="w-full max-w-[260px] h-11 hidden lg:block mb-2"
                       aria-hidden="true"
                     >
                       <path
@@ -1016,9 +1149,12 @@ const BizzomationShowcase = () => {
                       </p>
                     </div>
 
+                    <div className="lg:hidden text-[11px] font-mono-tech text-[#10b981] mt-2">
+                      ↓
+                    </div>
                     <svg
                       viewBox="0 0 260 46"
-                      className="w-full max-w-[260px] h-11 hidden md:block mt-2"
+                      className="w-full max-w-[260px] h-11 hidden lg:block mt-2"
                       aria-hidden="true"
                     >
                       <path
@@ -1040,7 +1176,7 @@ const BizzomationShowcase = () => {
                   </div>
 
                   {/* Right: Outputs */}
-                  <div className="space-y-3">
+                  <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3">
                     <div className="rounded-lg border border-[#a7f3d0]/12 bg-[#0b1410] p-4">
                       <span className="block text-[10px] font-mono-tech text-[#a7f3d0] uppercase mb-1">
                         Output 01
